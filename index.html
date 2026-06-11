@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ireland Presentation</title>
+    <!-- Vincula o arquivo de estilização externa -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Linha decorativa no topo representando a bandeira da Irlanda de ponta a ponta -->
+    <div class="top-flag-line"></div>
+
+    <!-- Container principal que segura todo o deck de slides da apresentação -->
+    <div class="presentation-deck">
+        
+        <!-- SLIDE DE COBERTURA / CAPA (Slide 0) -->
+        <div class="slide active" id="slide-0">
+            <div class="welcome-container">
+                <!-- Badge (etiqueta) com saudação tradicional em Gaélico com fundo vibrante -->
+                <span class="irish-badge">Fáilte go hÉirinn</span>
+                
+                <!-- Título principal massivo e limpo -->
+                <h1 class="main-title">Ireland</h1>
+                
+                <!-- Subtítulo comercial direto -->
+                <p class="main-subtitle">A sovereign nation of rich culture, historic cities, and global impact.</p>
+                
+                <!-- Container do botão de chamada para ação (Call to Action) -->
+                <div class="cta-wrapper">
+                    <button class="action-trigger" id="start-presentation-btn">Start Presentation &rarr;</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 1: GEOGRAFIA -->
+        <div class="slide" id="slide-1">
+            <div class="slide-table">
+                <div class="slide-row">
+                    <!-- Bloco de texto do slide -->
+                    <div class="content-cell text-side full-width-cell">
+                        <h2>Geography & Division</h2>
+                        <p>Ireland is situated in the North Atlantic Ocean. Renowned for its lush, rolling green fields and untouched nature, it is globally celebrated as the <strong>"Emerald Isle"</strong>.</p>
+                        <p>Politically, the island is divided into two distinct jurisdictions:</p>
+                        <ul class="bullet-points">
+                            <li><strong>Republic of Ireland:</strong> A sovereign and independent nation.</li>
+                            <li><strong>Northern Ireland:</strong> A region that is part of the United Kingdom.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: CIDADES FAMOSAS -->
+        <div class="slide" id="slide-2">
+            <div class="slide-table">
+                <div class="slide-row">
+                    <div class="content-cell text-side full-width-cell">
+                        <h2>Famous Cities: Dublin</h2>
+                        <p>As the vibrant capital of the Republic of Ireland, <strong>Dublin</strong> is a city steeped in literary history, magnificent architecture, and urban energy.</p>
+                        <p>Key highlights of the capital include:</p>
+                        <ul class="bullet-points">
+                            <li>The historic cobbled streets of the <strong>Temple Bar</strong> district.</li>
+                            <li>The legendary Trinity College Library and the Book of Kells.</li>
+                            <li>A stunning blend of classic Georgian architecture and modern life.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: FESTIVAIS -->
+        <div class="slide" id="slide-3">
+            <div class="slide-table">
+                <div class="slide-row">
+                    <div class="content-cell text-side full-width-cell">
+                        <h2>Festivals: St. Patrick's Day</h2>
+                        <p>Celebrated globally on March 17th, <strong>St. Patrick's Day</strong> is the ultimate showcase of Irish culture, pride, and heritage.</p>
+                        <p>During this magnificent festival, cities across Ireland transform into rivers of green with massive street parades, live traditional music, Celtic dancing, and a uniquely welcoming public atmosphere.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: PREPARAÇÃO DE VIAGEM -->
+        <div class="slide" id="slide-4">
+            <div class="slide-table">
+                <div class="slide-row">
+                    <div class="content-cell text-side full-width-cell">
+                        <h2>Travel Preparation</h2>
+                        <p>Before traveling to Ireland, visitors should prepare for the country's essential requirements, climate, and local systems.</p>
+                        <ul class="bullet-points">
+                            <li><strong>Travel Documents:</strong> A valid passport is strictly required. Depending on your nationality, you may also need a visa.</li>
+                            <li><strong>Language:</strong> English is the main language spoken. Knowing basic English makes communication smooth.</li>
+                            <li><strong>Money:</strong> The official currency of the Republic of Ireland is the Euro (€). Ensure adequate funds for food, transit, and housing.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: REQUISITOS PARTE 2 -->
+        <div class="slide" id="slide-5">
+            <div class="slide-table">
+                <div class="slide-row">
+                    <div class="content-cell text-side full-width-cell">
+                        <h2>Weather & Essentials</h2>
+                        <p>Ireland has a cool and rainy climate throughout the year. Visitors should definitely pack:</p>
+                        <ul class="bullet-points">
+                            <li>A high-quality waterproof jacket</li>
+                            <li>Comfortable walking shoes</li>
+                            <li>Warm layering clothes</li>
+                        </ul>
+                        <p style="margin-top: 20px;"><strong>Transportation & Culture:</strong> Buses, trains, and rental cars are widely available. When interacting, remember that Irish people appreciate good manners and polite communication.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: CONCLUSÃO -->
+        <div class="slide" id="slide-6">
+            <div class="slide-table">
+                <div class="slide-row">
+                    <div class="content-cell text-side full-width-cell">
+                        <h2>Why Visit Ireland?</h2>
+                        <p>Ireland offers an unforgettable combination of beautiful landscapes, rich cultural traditions, historical landmarks, and friendly people.</p>
+                        <p>Whether you are traveling for leisure, academic studies, or deep cultural experiences, the island provides unique festivals and welcoming environments that make it a truly excellent global destination.</p>
+                        <p><em>Your journey to the Emerald Isle awaits.</em></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAINEL DE CONTROLE DE NAVEGAÇÃO INTERNA (Gerenciado dinamicamente pelo JS) -->
+        <div class="control-panel" id="ui-panel">
+            <button class="nav-control-btn btn-left" id="prev-slide-btn">&larr; Back</button>
+            <!-- Contador central de páginas ex: 1 / 6 -->
+            <div class="page-counter" id="page-indicator">0 / 0</div>
+            <button class="nav-control-btn btn-right" id="next-slide-btn">Next &rarr;</button>
+        </div>
+
+    </div>
+
+    <!-- Injeção do script funcional de navegação DRY -->
+    <script src="javascript.js"></script>
+</body>
+</html>

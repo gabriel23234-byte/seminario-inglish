@@ -1,0 +1,262 @@
+/* --- RESET DO CSS & PALETA DE CORES PRIMÁRIAS/SECUNDÁRIAS VIBRANTES --- */
+* {
+    box-sizing: border-box; /* Faz com que padding não quebre a largura dos elementos */
+    margin: 0;              /* Zera as margens padrões do navegador */
+    padding: 0;             /* Zera os paddings padrões do navegador */
+}
+
+:root {
+    --irish-green-vibrant: #009a44;  /* Verde oficial puro e vibrante da bandeira (Cor Primária) */
+    --irish-orange-pure: #ff8200;    /* Laranja oficial puro e vibrante da bandeira (Cor Secundária) */
+    --irish-orange-dark: #cc6800;    /* Tom de variação mais escura para efeitos de hover */
+    --bg-dark-slate: #0b1510;        /* Fundo escuro profundo para dar contraste violento às cores vivas */
+    --text-light-pure: #ffffff;      /* Texto totalmente branco para leitura perfeita no fundo escuro */
+    --text-muted: #a3b8ad;           /* Texto cinza-esverdeado secundário para descrições menos urgentes */
+    --animation-curve: cubic-bezier(0.16, 1, 0.3, 1); /* Curva de animação suave e veloz */
+}
+
+html, body {
+    height: 100vh;      /* Obriga o app a ocupar exatamente a altura visível do monitor */
+    width: 100vw;       /* Obriga o app a ocupar exatamente a largura visível do monitor */
+    overflow: hidden;   /* Elimina permanentemente qualquer barra de rolagem residual */
+    background-color: var(--bg-dark-slate); /* Aplica o fundo escuro corporativo */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; /* Fonte limpa */
+}
+
+/* --- DETALHE TRICOLOR DE TOPO --- */
+.top-flag-line {
+    height: 8px;        /* Espessura ligeiramente maior para destacar em telas grandes */
+    width: 100%;        /* Ocupa toda a largura do topo */
+    position: fixed;    /* Fixado no topo independente de mudanças */
+    top: 0;
+    left: 0;
+    z-index: 1000;      /* Garante que fique acima de qualquer componente visual */
+    /* Cria o gradiente duro em 3 partes perfeitas sem esfumaçar (Verde, Branco e Laranja) */
+    background: linear-gradient(90deg, var(--irish-green-vibrant) 0%, var(--irish-green-vibrant) 33.33%, #ffffff 33.33%, #ffffff 66.66%, var(--irish-orange-pure) 66.66%, var(--irish-orange-pure) 100%);
+}
+
+/* --- ESTRUTURA DO DECK DE SLIDES --- */
+.presentation-deck {
+    width: 100vw;       /* Largura total */
+    height: 100vh;      /* Altura total */
+    position: relative; /* Define escopo de posicionamento para os filhos absolutos */
+}
+
+.slide {
+    display: none;      /* Oculta os slides por padrão */
+    width: 100vw;       /* Trava largura */
+    height: 100vh;      /* Trava altura */
+    position: absolute; /* Sobrepõe todos os slides na mesma coordenada inicial */
+    top: 0;
+    left: 0;
+    padding: 60px 10% 120px 10%; /* Amplo espaçamento interno dinâmico para o conteúdo respirar */
+    background-color: var(--bg-dark-slate); /* Garante consistência de fundo */
+}
+
+/* Classe utilitária injetada pelo JavaScript para exibir o slide ativo */
+.slide.active {
+    display: block;     /* Exibe o elemento na tela */
+    animation: slideTransition 0.5s var(--animation-curve) forwards; /* Dispara transição fluida */
+}
+
+/* --- CONFIGURAÇÃO DA TELA INICIAL (DESIGN DE ALTO IMPACTO) --- */
+#slide-0 {
+    /* Cria um fundo geométrico dinâmico cruzado com opacidade muito baixa para dar profundidade */
+    background: linear-gradient(135deg, rgba(0, 154, 68, 0.08) 0%, transparent 50%, rgba(255, 130, 0, 0.08) 100%), var(--bg-dark-slate);
+}
+
+.welcome-container {
+    max-width: 900px;
+    height: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;   /* Alinha itens de cima para baixo */
+    justify-content: center;  /* Centraliza verticalmente o bloco inteiro no monitor */
+    align-items: center;      /* Centraliza horizontalmente */
+    text-align: center;       /* Alinha os textos por completo no meio */
+}
+
+.irish-badge {
+    background-color: var(--irish-green-vibrant); /* Fundo verde puro */
+    color: var(--text-light-pure);               /* Letras brancas */
+    padding: 8px 24px;
+    border-radius: 30px;                         /* Formato de pílula arredondada */
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2px;                         /* Espaçamento imponente entre letras */
+    text-transform: uppercase;                   /* Caixa alta obrigatória */
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 154, 68, 0.3); /* Brilho neon sutil verde */
+}
+
+.main-title {
+    font-size: 6rem;                             /* Fonte gigante ultra-impactante */
+    color: var(--text-light-pure);               /* Branco de alto contraste */
+    font-weight: 900;                            /* Peso máximo de impacto */
+    margin-bottom: 15px;
+    letter-spacing: -2px;                        /* Aproxima letras para design premium modernista */
+    text-transform: uppercase;
+}
+
+.main-subtitle {
+    font-size: 1.5rem;                           /* Subtítulo maior e legível */
+    color: var(--text-muted);                    
+    margin-bottom: 45px;                         /* Espaço limpo antes do botão principal */
+    max-width: 600px;                            /* Evita que a linha fique larga demais para ler */
+    line-height: 1.4;
+}
+
+.cta-wrapper {
+    display: block;
+}
+
+/* Botão de conversão principal da capa */
+.action-trigger {
+    background-color: var(--irish-orange-pure);  /* Laranja puro da bandeira */
+    color: var(--text-light-pure);
+    border: none;                                /* Sem bordas cinzas nativas */
+    padding: 18px 55px;                          /* Botão gordo e profissional estilo Canva */
+    font-size: 18px;
+    font-weight: 800;
+    border-radius: 40px;                         /* Cantos arredondados fluídos */
+    cursor: pointer;                             /* Transforma cursor em mãozinha clicável */
+    box-shadow: 0 8px 25px rgba(255, 130, 0, 0.35); /* Brilho neon sutil laranja */
+    transition: all 0.3s var(--animation-curve); /* Interação de hover suave */
+}
+
+.action-trigger:hover {
+    background-color: var(--irish-orange-dark);  /* Escurece ao passar o mouse */
+    transform: translateY(-3px);                 /* Salta levemente em direção ao usuário */
+    box-shadow: 0 12px 30px rgba(255, 130, 0, 0.5); /* Intensifica o brilho no foco */
+}
+
+/* --- CORREÇÃO E ALINHAMENTO DO LAYOUT SEM IMAGENS --- */
+.slide-table {
+    display: table;
+    width: 100%;
+    height: 100%;
+    table-layout: fixed;
+}
+
+.slide-row {
+    display: table-row;
+}
+
+.content-cell {
+    display: table-cell;
+    vertical-align: middle; /* Centraliza verticalmente o texto do slide na tela */
+}
+
+/* Ocupação total já que não há fotos competindo por espaço lateral */
+.full-width-cell {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding-right: 0;
+}
+
+/* Estilização dos títulos internos dos slides */
+.text-side h2 {
+    font-size: 3.5rem;                           /* Título imponente */
+    color: var(--text-light-pure);
+    margin-bottom: 30px;
+    font-weight: 900;
+    border-left: 8px solid var(--irish-orange-pure); /* Barra de destaque em laranja vibrante à esquerda */
+    padding-left: 20px;
+    line-height: 1;
+}
+
+.text-side p {
+    font-size: 1.4rem;                           /* Leitura expandida confortável */
+    line-height: 1.7;                            /* Altura de linha padrão ouro para apresentações */
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+/* Cores customizadas para tags <strong> dentro dos blocos textuais */
+strong {
+    color: var(--irish-green-vibrant);           /* Destaques em verde vivo */
+    font-weight: 700;
+}
+
+.bullet-points {
+    margin-left: 25px;
+    list-style-type: square;                     /* Marcador quadrado moderno */
+}
+
+.bullet-points li {
+    font-size: 1.3rem;
+    color: var(--text-light-pure);
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+/* --- BARRA DE CONTROLE INFERIOR FIXA --- */
+.control-panel {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 25px 10%;
+    z-index: 999;
+    background-color: #060b08;                  /* Fundo ligeiramente mais escuro para separação visual */
+    border-top: 1px solid rgba(0, 154, 68, 0.15); /* Divisória fina verde sutil */
+}
+
+/* Botões padrões de navegação inferior */
+.nav-control-btn {
+    background-color: transparent;
+    color: var(--irish-green-vibrant);
+    border: 2px solid var(--irish-green-vibrant);
+    padding: 12px 32px;
+    font-size: 14px;
+    font-weight: 800;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.2s var(--animation-curve);
+}
+
+.btn-left { float: left; } /* Força o botão voltar para o extremo esquerdo */
+/* Força o botão avançar para a direita usando preenchimento sólido verde */
+.btn-right { float: right; background-color: var(--irish-green-vibrant); color: var(--text-light-pure); }
+
+.nav-control-btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-right:hover {
+    background-color: var(--irish-orange-pure); /* Avançar vira laranja vibrante no foco */
+    border-color: var(--irish-orange-pure);
+}
+
+/* Elemento absoluto posicionado exatamente no meio da barra inferior */
+.page-counter {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%); /* Centralização matemática perfeita */
+    bottom: 35px;
+    font-weight: 800;
+    color: var(--irish-green-vibrant);
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+/* Animação simplificada de entrada (Fade-in puro direto sem saltos estruturais) */
+@keyframes slideTransition {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* --- RESPONSIVIDADE ULTRA-FLEXÍVEL (Mobile/Tablets) --- */
+@media (max-width: 992px) {
+    .slide { padding: 40px 24px 100px 24px; }
+    .text-side h2 { font-size: 2.2rem; margin-bottom: 20px; }
+    .text-side p { font-size: 1.15rem; }
+    .bullet-points li { font-size: 1.15rem; }
+    .main-title { font-size: 3.8rem; }
+    .main-subtitle { font-size: 1.2rem; }
+    .control-panel { padding: 15px 24px; }
+    .page-counter { bottom: 25px; font-size: 13px; }
+    .nav-control-btn { padding: 10px 22px; font-size: 13px; }
+}
